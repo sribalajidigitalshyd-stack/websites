@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Name | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f3f4f6;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(5, 8, 22, 0.8);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #a5b4fc;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #818cf8, #22d3ee);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.5rem 2rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left, #1e293b, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-top: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #a5b4fc, #22d3ee);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #cbd5f5;
+      margin-bottom: 1.5rem;
+      max-width: 28rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #4f46e5, #22d3ee);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .hero-tagline {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .hero-tagline span {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    .hero-avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-avatar {
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      border: 2px solid rgba(129, 140, 248, 0.7);
+      padding: 6px;
+      background: radial-gradient(circle at top left, #1d2236, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.9);
+      position: relative;
+    }
+
+    .hero-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 8px;
+      right: -4px;
+      background: #22c55e;
+      color: #022c22;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 118, 110, 0.8);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.6);
+      white-space: nowrap;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 3rem;
+    }
+
+    h2.section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+    }
+
+    .about-card {
+      padding: 1.25rem 1.4rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .about-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .about-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .about-list span {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      padding: 1.2rem 1.3rem;
+      border-radius: 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      border-color: #818cf8;
+    }
+
+    .project-title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: #d1d5db;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+    }
+
+    .project-tag {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #9ca3af;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .input-group {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+    }
+
+    .input-group label {
+      color: #e5e7eb;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 0.55rem 0.7rem;
+      color: #f9fafb;
+      font-size: 0.9rem;
+      outline: none;
+      resize: vertical;
+      min-height: 42px;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.4);
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1rem 1.25rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 2rem;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .socials a {
+      opacity: 0.85;
+    }
+
+    .socials a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 840px) {
+      .hero,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding: 1.8rem 1.4rem;
+      }
+
+      .hero-avatar-wrap {
+        order: -1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">YOUR LOGO</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+    <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <!-- TODO: Change Your Name, role and description -->
+        <h1 class="hero-title">
+          Hi, I'm <span>Your Name</span> 👋
+        </h1>
+        <p class="hero-subtitle">
+          I’m a [your role: e.g., Web Developer / Designer / Student] who enjoys building clean, modern experiences for the web.
+        </p>
+
+        <div class="hero-buttons">
+          <!-- TODO: Add your CV link or GitHub profile -->
+          <a href="#" class="btn-primary">View my work</a>
+          <a href="#contact" class="btn-ghost">Contact me</a>
+        </div>
+
+        <p class="hero-tagline">
+          <span>Currently:</span> available for freelance / collaboration.
+        </p>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar">
+          <!-- TODO: Replace initials with your photo using <img> if you want -->
+          <div class="hero-avatar-inner">
+            YN
+          </div>
+          <div class="hero-badge">
+            Online ✦ Let’s talk
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="section-subtitle">
+        A quick snapshot of who I am, what I do, and what I enjoy working on.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <!-- TODO: Write about yourself here -->
+          <p>
+            I'm a passionate [your role] based in [your city/country]. I love turning ideas into
+            real products and interfaces that feel smooth, simple, and delightful.
+          </p>
+          <br />
+          <p>
+            When I'm not working, you can usually find me exploring new tech, learning something new,
+            or listening to music.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <ul class="about-list">
+            <li><span>Skills:</span> HTML, CSS, JavaScript, [add more]</li>
+            <li><span>Tools:</span> VS Code, Git, Figma, [add more]</li>
+            <li><span>Interests:</span> Web design, UI/UX, open-source</li>
+            <li><span>Experience:</span> [e.g., 2+ years building side projects & websites]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">
+        Some things I’ve built recently. You can replace these with your own projects and links.
+      </p>
+
+      <div class="projects-grid">
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <h3 class="project-title">Project One</h3>
+          <p class="project-desc">
+            A short description of what this project does and why it's cool. Mention the tech stack and your role.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <h3 class="project-title">Project Two</h3>
+          <p class="project-desc">
+            Another project you’re proud of. This could be a website, app, game, or anything creative.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">API</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+          <h3 class="project-title">Project Three</h3>
+          <p class="project-desc">
+            You can link this card to a live demo or GitHub repo later.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">UI Design</span>
+            <span class="project-tag">Figma</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">
+        Want to work together or just say hi? Drop a message below.
+      </p>
+
+      <div class="contact-grid">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="input-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="input-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send message</button>
+        </form>
+
+        <p class="contact-note">
+          This form is just for show in this basic version. To make it work for real, you can connect it to a
+          service like Formspree, Getform, or your own backend later.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="socials">
+      <!-- TODO: Add your real links -->
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">Twitter</a>
+    </div>
+    <div>© <span id="year"></span> Your Name. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // fake contact submit
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert("Thanks for reaching out! (You can hook this form to a real backend later.)");
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
